@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy New Year 2027 🎉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- 1. Celebration -->
+  <main id="landing" class="screen active">
+    <h1>HAPPY NEW YEAR <span>2027</span> 🎉</h1>
+    <p class="lead">Wishing You a Year Full of Happiness, Success &amp; New Opportunities!</p>
+    <p id="countdown" class="countdown"></p>
+    <button id="claim" class="ticket">🎁 Claim Your FREE Mobile Recharge – ₹999</button>
+    <p class="sub">A special New Year surprise is waiting for you!</p>
+  </main>
+
+  <!-- 2. Simulation -->
+  <section id="terminal" class="screen" aria-label="Fictional hacking simulation">
+    <div class="bar">
+      <strong>SIMULATION: nothing here is real</strong>
+      <!-- <button id="skip" class="btn small"></button> -->
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div class="progress"><i id="fill"></i></div>
+  </section>
+
+  <!-- 3. Reveal -->
+  <section id="reveal" class="screen">
+    <h2 class="alert">WAIT! YOUR PHONE IS SAFE. 😱</h2>
+    <p class="lead">Congratulations! You just experienced a Cyber Scam Awareness Simulation.</p>
+    <p>Scammers often attract people through:</p>
+    <ul class="traps">
+      <li>📱 Free mobile recharge offers</li>
+      <li>💸 Fake cashback rewards</li>
+      <li>🏆 Lottery and prize-winning links</li>
+      <li>💼 Fake job offers</li>
+      <li>💬 Suspicious WhatsApp and SMS messages</li>
+      <li>🔗 Unknown links promising free gifts</li>
+    </ul>
+    <p class="sub">This page collected no data and asked for no permissions. The scan, IP address and files were made up.</p>
+    <button id="next" class="btn">Show me how to stay safe</button>
+  </section>
+
+  <!-- 4. Awareness -->
+  <section id="final" class="screen">
+    <svg class="shield" viewBox="0 0 100 112" aria-hidden="true">
+      <path d="M50 4 94 20v34c0 27-19 45-44 54C25 99 6 81 6 54V20Z"/>
+      <path d="m30 56 14 14 28-30"/>
+    </svg>
+    <h2>STOP! THINK BEFORE YOU CLICK.</h2>
+    <p class="lead gold">FREE RECHARGE, FREE GIFTS AND UNBELIEVABLE OFFERS CAN BE TRAPS.</p>
+    <p>Never click unknown links, never share your OTP or passwords, and never enter your personal details on suspicious websites.</p>
+    <p>Your one careless click can put your privacy and money at risk.</p>
+    <p class="motto">Stay Alert. Stay Safe. Stay Cyber Smart!</p>
+    <p class="help">Lost money to a scam in India? Call <a href="tel:1930">1930</a> at once, or report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>.</p>
+    <p>May 2027 bring happiness, success and digital safety to everyone! ❤️</p>
+    <div class="row">
+      <button id="share" class="btn">Share this warning</button>
+      <button id="replay" class="btn ghost">Replay</button>
+    </div>
+    <p id="status" class="sub" role="status"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

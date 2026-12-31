@@ -1,0 +1,125 @@
+/* Palette */
+:root {
+  --night: #050816;
+  --green: #39ff9f;
+  --blue: #38bdf8;
+  --gold: #ffd166;
+  --red: #ff4d6d;
+  --text: #e8eefc;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #13214d, var(--night) 65%) fixed;
+  color: var(--text);
+  font: 1.05rem/1.6 "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+}
+
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Screens: only the active one is shown */
+.screen {
+  position: relative;
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.2rem;
+}
+.screen.active { display: flex; animation: enter .7s ease both; }
+@keyframes enter { from { opacity: 0; transform: scale(.96); } }
+
+.screen p { max-width: 38rem; }
+
+h1, h2 { font-family: "Trebuchet MS", system-ui, sans-serif; line-height: 1.1; }
+h1 { font-size: clamp(2.5rem, 9vw, 6rem); color: var(--gold); text-shadow: 0 0 25px #ffb70399; }
+h1 span { display: block; font-size: 1.7em; color: var(--text); text-shadow: 0 0 12px var(--blue), 0 0 45px var(--blue); }
+h2 { font-size: clamp(1.8rem, 6vw, 3.4rem); color: var(--green); text-shadow: 0 0 20px #39ff9f66; }
+
+.lead { font-size: 1.3rem; }
+.sub { font-size: .95rem; opacity: .75; }
+.gold { color: var(--gold); font-weight: 700; }
+.countdown { color: var(--green); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
+/* Buttons */
+button { font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Voucher-style claim button with punched side notches */
+.ticket {
+  margin-top: 1rem;
+  padding: 1.3rem 2.5rem;
+  max-width: 100%;
+  border: 0;
+  border-radius: 14px;
+  color: #241700;
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+  font-weight: 800;
+  background: linear-gradient(110deg, #ffb703, #fff0b3, #ffb703) 0 0 / 200%;
+  -webkit-mask: radial-gradient(circle 13px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+                radial-gradient(circle 13px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  animation: shine 2.5s linear infinite;
+}
+.ticket:hover { filter: brightness(1.12); }
+@keyframes shine { to { background-position: -200% 0; } }
+
+.btn {
+  padding: .8rem 1.6rem;
+  border: 2px solid var(--green);
+  border-radius: 99px;
+  background: var(--green);
+  color: #02140b;
+  font-weight: 700;
+}
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.small { padding: .2rem 1rem; font-size: .85rem; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+
+/* Terminal */
+#terminal {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  justify-content: flex-start;
+  align-items: stretch;
+  background: #000;
+  color: var(--green);
+  font-family: Consolas, "Courier New", monospace;
+  text-align: left;
+}
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; color: var(--gold); }
+#log { flex: 1; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+#log .warn { color: var(--red); font-weight: 700; }
+#log > :last-child::after { content: "█"; animation: blink .8s steps(2) infinite; }
+@keyframes blink { to { opacity: 0; } }
+#terminal.danger { box-shadow: inset 0 0 90px #ff002fbb; }
+.progress { height: 8px; flex-shrink: 0; border: 1px solid var(--green); }
+.progress i { display: block; height: 100%; width: 0; background: var(--green); transition: width .4s; }
+
+/* Reveal and final screens */
+.alert { color: var(--red); text-shadow: 0 0 25px #ff4d6d99; }
+.traps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: .6rem;
+  width: min(100%, 46rem);
+  text-align: left;
+}
+.traps li { padding: .8rem 1rem; background: #ffffff0d; border-left: 4px solid var(--gold); }
+
+.shield { width: 110px; fill: #38bdf822; stroke: var(--blue); stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 0 16px var(--blue)); }
+.shield path + path { fill: none; stroke: var(--green); stroke-width: 9; }
+.motto { font-size: 1.5rem; font-weight: 800; color: var(--green); }
+.help { padding: .8rem 1rem; border: 1px solid var(--gold); border-radius: 10px; }
+a { color: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; }
+  #sky { display: none; }
+}
