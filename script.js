@@ -113,12 +113,12 @@ async function simulate() {
       if (current !== run) return;
       line.textContent += char;
       log.scrollTop = log.scrollHeight;
-      await wait(22);
+      await wait(5);
     }
     $('fill').style.width = `${((i + 1) / SCRIPT.length) * 100}%`;
-    await wait(250);
+    await wait(50);
   }
-  await wait(1200);
+  await wait(500);
   if (current === run) show('reveal');
 }
 
